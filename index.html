@@ -1,0 +1,256 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Road to 1000 | Cristiano Ronaldo</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #080808;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  padding: 25px 15px;
+  text-align: center;
+  border-bottom: 1px solid #292929;
+}
+
+header h1 {
+  color: #d5ae63;
+  font-size: 27px;
+  letter-spacing: 3px;
+}
+
+header p {
+  color: #aaa;
+  margin-top: 8px;
+}
+
+.hero {
+  text-align: center;
+  padding: 45px 20px 25px;
+}
+
+.hero img {
+  width: 100%;
+  max-width: 340px;
+  height: 260px;
+  object-fit: cover;
+  object-position: center 25%;
+  border-radius: 15px;
+}
+
+.hero h2 {
+  margin-top: 22px;
+  font-size: 28px;
+}
+
+.hero p {
+  color: #d5ae63;
+  margin-top: 8px;
+  letter-spacing: 2px;
+}
+
+.counter {
+  text-align: center;
+  padding: 30px 20px;
+}
+
+.counter h3 {
+  color: #aaa;
+  letter-spacing: 2px;
+  font-size: 14px;
+}
+
+.number {
+  font-size: 75px;
+  font-weight: bold;
+  color: #d5ae63;
+  margin: 15px 0;
+}
+
+.target {
+  color: #aaa;
+}
+
+.progress-container {
+  width: 90%;
+  max-width: 500px;
+  margin: 25px auto;
+  background: #292929;
+  height: 15px;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.progress {
+  height: 100%;
+  width: 95.6%;
+  background: linear-gradient(90deg, #a8792c, #f5d58c);
+  transition: width .5s;
+}
+
+.stats {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  padding: 20px;
+  flex-wrap: wrap;
+}
+
+.stat {
+  background: #171717;
+  border: 1px solid #333;
+  padding: 20px;
+  border-radius: 12px;
+  width: 145px;
+  text-align: center;
+}
+
+.stat h2 {
+  color: #d5ae63;
+  font-size: 27px;
+}
+
+.stat p {
+  color: #aaa;
+  font-size: 12px;
+  margin-top: 8px;
+}
+
+.update {
+  text-align: center;
+  padding: 30px 20px;
+}
+
+input {
+  padding: 13px;
+  width: 130px;
+  background: #171717;
+  border: 1px solid #555;
+  color: white;
+  border-radius: 7px;
+  margin: 10px;
+}
+
+button {
+  background: #d5ae63;
+  color: black;
+  padding: 13px 22px;
+  border: none;
+  border-radius: 7px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+footer {
+  text-align: center;
+  padding: 30px 15px;
+  color: #777;
+  border-top: 1px solid #292929;
+  font-size: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>ROAD TO 1000</h1>
+<p>THE LEGEND. THE RECORD. THE HISTORY.</p>
+</header>
+
+<section class="hero">
+<img src="https://commons.wikimedia.org/wiki/Special:FilePath/Cristiano%20Ronaldo%20playing%20for%20Al%20Nassr%20FC%20against%20Persepolis%20FC%2C%2027%20November%202023%20%2803%29.jpg"
+alt="Cristiano Ronaldo">
+<h2>CRISTIANO RONALDO</h2>
+<p>THE JOURNEY TO 1,000 GOALS</p>
+</section>
+
+<section class="counter">
+<h3>OFFICIAL CAREER GOALS</h3>
+<div class="number" id="goals">956</div>
+<p class="target">TARGET: 1,000 GOALS</p>
+
+<div class="progress-container">
+<div class="progress" id="progress"></div>
+</div>
+
+<p id="percentage">95.6% COMPLETED</p>
+</section>
+
+<section class="stats">
+<div class="stat">
+<h2 id="remaining">44</h2>
+<p>GOALS TO 1,000</p>
+</div>
+
+<div class="stat">
+<h2>1,000</h2>
+<p>THE TARGET</p>
+</div>
+</section>
+
+<section class="update">
+<h3>UPDATE GOAL COUNT</h3>
+<p style="color:#aaa;margin-top:10px">
+Enter the latest verified official career goal total.
+</p>
+<br>
+<input type="number" id="newGoals"
+min="0" max="1000" placeholder="Goals scored">
+<br>
+<button onclick="updateGoals()">UPDATE TRACKER</button>
+<p id="message" style="margin-top:15px;color:#d5ae63"></p>
+</section>
+
+<footer>
+<p>ROAD TO 1000 | CELEBRATING GREATNESS</p>
+<p style="margin-top:8px">An independent fan-made project.</p>
+</footer>
+
+<script>
+let currentGoals = 956;
+
+function updateGoals() {
+  const input = document.getElementById("newGoals");
+  const value = Number(input.value);
+  const message = document.getElementById("message");
+
+  if (input.value === "" || !Number.isInteger(value) ||
+      value < currentGoals || value > 1000) {
+    message.textContent =
+      "Enter a whole number between " + currentGoals + " and 1000.";
+    return;
+  }
+
+  currentGoals = value;
+  document.getElementById("goals").textContent = currentGoals;
+  document.getElementById("remaining").textContent =
+    1000 - currentGoals;
+
+  const percentage = currentGoals / 1000 * 100;
+
+  document.getElementById("progress").style.width =
+    percentage + "%";
+
+  document.getElementById("percentage").textContent =
+    percentage.toFixed(1) + "% COMPLETED";
+
+  message.textContent = "Tracker updated!";
+  input.value = "";
+}
+</script>
+
+</body>
+</html>
